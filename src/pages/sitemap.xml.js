@@ -8,6 +8,7 @@ export async function GET() {
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/blog", changefreq: "daily", priority: "0.9" },
     { path: "/join", changefreq: "monthly", priority: "0.8" },
+    { path: "/park-guide", changefreq: "monthly", priority: "0.7" },
     { path: "/about", changefreq: "monthly", priority: "0.6" },
     { path: "/contact", changefreq: "monthly", priority: "0.5" },
     ...posts.map((post) => ({

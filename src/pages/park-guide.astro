@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { SITE } from "../lib/blog-data.js";
+import { graph, organizationSchema, breadcrumbSchema } from "../lib/structured-data.js";
+
+const breadcrumbs = [
+  { label: "トップ", to: "/" },
+  { label: "中央公園でイベントをするには", to: "/park-guide" },
+];
+const jsonLd = graph(organizationSchema(), breadcrumbSchema(breadcrumbs));
+
+const cityLinks = [
+  { label: "福山市 公園の利用条件", href: "https://www.city.fukuyama.hiroshima.jp/soshiki/koen/347786.html" },
+  { label: "福山市 公園使用許可申請書", href: "https://www.city.fukuyama.hiroshima.jp/soshiki/koen/2050.html" },
+  { label: "福山市 公園・緑地の使用と占用", href: "https://www.city.fukuyama.hiroshima.jp/soshiki/koen/196656.html" },
+  { label: "福山市 中央公園の芝生の社会実験", href: "https://www.city.fukuyama.hiroshima.jp/soshiki/koen/357113.html" },
+];
+---
+
+<BaseLayout
+  title={`中央公園でイベントをするには - ${SITE.name}`}
+  description="福山中央公園でイベントや出店をするときの、使える場所・時間・使用料・申請の流れ・決まりをまとめました。芝生広場の早見図つき。"
+  canonical="/park-guide"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-5 py-12">
+    <Breadcrumbs items={[{ label: "トップ", to: "/" }, { label: "中央公園でイベントをするには" }]} />
+
+    <header class="mt-6">
+      <div class="text-xs font-medium uppercase tracking-[0.2em] text-primary">Park Guide</div>
+      <h1 class="mt-2 font-serif text-4xl font-semibold leading-[1.15] sm:text-5xl">
+        中央公園でイベントをしてみよう
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
+        あなたのやりたいこと、中央公園でやってみませんか？
+      </p>
+    </header>
+
+    <div class="prose-article park-guide mt-10">
+      <p>
+        マルシェ、ワークショップ、音楽、サークルの集まり。中央公園は、どなたでも自分の活動の場として使える福山市の公園です。
+      </p>
+      <p>
+        このページでは、中央公園でイベントや出店をするときの「場所・時間・料金・手続き」を、はじめての方にも分かるようにまとめました。決まりや金額は変わることがあります。最新の内容は必ず<a href="https://www.city.fukuyama.hiroshima.jp/soshiki/koen/347786.html" target="_blank" rel="noopener">福山市の公園の利用条件</a>でご確認ください。
+      </p>
+
+      <ol>
+        <li><a href="#place">使える場所について</a></li>
+        <li><a href="#time-fee">時間と料金</a></li>
+        <li><a href="#procedure">手続きについて</a></li>
+        <li><a href="#schedule">申し込みの目安</a></li>
+        <li><a href="#equipment">備品について</a></li>
+        <li><a href="#rules">守っていただきたいこと</a></li>
+        <li><a href="#about-us">中央公園と私たちについて</a></li>
+      </ol>
+
+      <h2 id="place">1. 使える場所について</h2>
+      <p>
+        中央公園の芝生広場は、芝生を守りながら毎日気持ちよく使えるように、いくつかのゾーンに分かれています。
+      </p>
+    </div>
+
+    <figure class="mt-6">
+      <a href="/park-guide/park-map.jpg" target="_blank" rel="noopener" aria-label="早見図を大きく開く">
+      <img
+        src="/park-guide/park-map.jpg"
+        width="1400"
+        height="933"
+        loading="lazy"
+        decoding="async"
+        alt="中央公園 芝生広場の早見図。上に建物とキッチンカーエリア、その右に原っぱゾーン。左に水盤と天然芝ゾーン、中央に人工芝ゾーン、下に広い土ゾーン、右下にステージ。番号1〜8で場所を示している。"
+        class="w-full rounded-lg border border-border bg-card"
+      />
+      </a>
+      <figcaption class="mt-2 text-sm text-muted-foreground">
+        中央公園 芝生広場の早見図（図をタップすると大きく開きます。位置関係の目安です。正確な形や面積は福山市の図面でご確認ください）
+      </figcaption>
+    </figure>
+
+    <div class="prose-article park-guide mt-6">
+      <table>
+        <thead>
+          <tr><th>番号</th><th>場所</th><th>できること</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>土ゾーン</strong></td><td>出店・テントの設置・人の通り道</td></tr>
+          <tr><td>2</td><td><strong>原っぱゾーン</strong></td><td>出店・テントの設置・人の通り道</td></tr>
+          <tr><td>3</td><td><strong>天然芝ゾーン</strong></td><td>座る・遊ぶ・くつろぐ場所として。出店・車や重い機材の乗り入れ・ペグ打ち・先のとがったイスや三脚はできません</td></tr>
+          <tr><td>4</td><td><strong>人工芝ゾーン</strong></td><td>座る・遊ぶ・ワークショップの場所として。出店・車や重い機材の乗り入れはできません</td></tr>
+          <tr><td>5</td><td><strong>キッチンカーエリア</strong></td><td>キッチンカーはここにだけ入れます</td></tr>
+          <tr><td>6</td><td><strong>荷下ろしの場所</strong></td><td>搬入・搬出の車を止める場所です</td></tr>
+          <tr><td>7</td><td><strong>分電盤</strong>（2か所）</td><td>1200VA×10口。使うときは鍵が必要なので、事前にご相談ください</td></tr>
+          <tr><td>8</td><td><strong>車止め</strong>（出入口）</td><td>鍵が必要です。事前にご相談ください</td></tr>
+          <tr><td>―</td><td><strong>赤い破線の内側</strong></td><td>出店できない場所です（天然芝・人工芝・建物の前の通り道）</td></tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li>芝生を育てるため、天然芝のゾーンが使えない期間があります</li>
+        <li>いまは芝生の社会実験の期間中のため、芝生広場での出店は事前の相談が必要です</li>
+        <li>いまの区分は<a href="https://www.city.fukuyama.hiroshima.jp/soshiki/koen/357113.html" target="_blank" rel="noopener">福山市の社会実験のページ</a>の図でもご確認いただけます</li>
+      </ul>
+
+      <h2 id="time-fee">2. 時間と料金</h2>
+      <p>
+        <strong>使える時間は 7:00〜21:00 です。</strong>（搬入・搬出の時間を含みます）<br />
+        前日に物を置いて準備する場合は、その日の分も申請が必要です。
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>使い方</th><th>使用料</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>催し（イベント）</td><td>1㎡1時間につき ¥1、または 1㎡1日につき ¥9</td></tr>
+          <tr><td>物品の販売・募金など</td><td>1件1日につき ¥350</td></tr>
+          <tr><td>仕事としての写真撮影</td><td>1件1日につき ¥180</td></tr>
+          <tr><td>仕事としての動画撮影</td><td>1件1日につき ¥6,380</td></tr>
+        </tbody>
+      </table>
+      <p>このほかに、消費税相当額がかかります。</p>
+      <p>
+        <strong>計算の例</strong>：100㎡を4時間使い、販売が1件の場合<br />
+        （100㎡ × 4時間 × ¥1 ＋ 販売 ¥350）× 1.1 ＝ <strong>¥825（税込）</strong>
+      </p>
+      <p>使う面積は、テントや机など実際に物を置く範囲で申請します。</p>
+
+      <h2 id="procedure">3. 手続きについて</h2>
+      <p>中央公園でイベントや出店をするには、福山市の許可（公園の使用許可）が必要です。</p>
+
+      <h3>ふつうの流れ</h3>
+      <ol>
+        <li>空き状況を福山市 公園緑地課に問い合わせる</li>
+        <li>申請書を出す（<strong>使用する日の1週間前まで</strong>）</li>
+        <li>市が受け付けて、内容を確かめる</li>
+        <li>市から届く納付書で使用料を支払う</li>
+        <li>許可証を受け取る</li>
+        <li>イベントのあとに<a href="https://forms.gle/YUhyZTQUFMNBRUcg9" target="_blank" rel="noopener">社会実験のアンケート</a>に答える（ご協力が必要です）</li>
+      </ol>
+
+      <h3>申請に必要なもの</h3>
+      <ul>
+        <li>公園使用許可申請書（<a href="https://www.city.fukuyama.hiroshima.jp/soshiki/koen/2050.html" target="_blank" rel="noopener">福山市の申請書のページ</a>からダウンロード）</li>
+        <li>公園の平面図（使う面積・範囲・配置を書き込んだもの）</li>
+        <li>企画書やチラシなど、イベントの中身が分かるもの</li>
+        <li>火を使う調理をする場合：消防局へ届け出て、受理されたことが分かる書類の写し</li>
+        <li>飲食を出す場合：保健所への確認。届け出が必要なときは、受理されたことが分かる書類の写し</li>
+      </ul>
+
+      <h3>Good Day Neighbors に相談する場合</h3>
+      <p>
+        はじめての申請は、平面図づくりや面積の計算でつまずきがちです。私たちは中央公園でイベントを重ねてきました。申請書と平面図づくりのお手伝いや、出店者さがしのご相談に乗ります。<a href="/contact">お問い合わせ</a>からお気軽にどうぞ。
+      </p>
+
+      <h2 id="schedule">4. 申し込みの目安</h2>
+      <p>
+        市への申請の期限は<strong>使用する日の1週間前まで</strong>です。ただ、平面図の準備や消防・保健所への届け出には日数がかかります。<strong>1か月前を目安に</strong>動き始めると安心です。
+      </p>
+      <p>次の場合は、とくに早めのご相談をおすすめします。</p>
+      <ul>
+        <li>火を使う（調理など）</li>
+        <li>キッチンカーを入れる</li>
+        <li>電源（分電盤）や車止めの鍵を使いたい</li>
+        <li>前日から準備をしたい</li>
+      </ul>
+
+      <h2 id="equipment">5. 備品について</h2>
+      <p>
+        福山市からの机やイスの貸し出しはありません。主催する方でご用意ください。テントを立てる場合は、ペグは打たず、重りで飛ばないようにしてください。
+      </p>
+
+      <h2 id="rules">6. 守っていただきたいこと</h2>
+      <ul>
+        <li><strong>火の使用は原則できません</strong>（自治会・商店街・まちづくり団体などが主催し、許可を受けた場合は別です）</li>
+        <li><strong>夜の音楽イベントはできません</strong>（近くが住宅地のため）。昼間も音量は控えめにお願いします</li>
+        <li>芝生を抜いたり、土を掘ったりしないでください</li>
+        <li>飲み物やシャボン玉の液を芝生にこぼさないでください</li>
+        <li>遊具やトイレなど、ほかの方も使う場所をふさがないでください</li>
+      </ul>
+
+      <h2 id="about-us">7. 中央公園と私たちについて</h2>
+      <p>
+        中央公園では2025年3月から、地域の住民や商店街、小学校の子どもたちと一緒に「芝生を使った環境整備の社会実験」が行われています。公園の使いやすさや居心地のよさを確かめながら、これからの公園のかたちを探る取り組みです。
+      </p>
+      <p>
+        私たち {SITE.name}（グッドデイネイバーズ）は、この中央公園を拠点に活動している地域コミュニティ団体です。「公園で何かやってみたい」と思った人が、手続きや段取りでつまずかずに一歩を踏み出せるように。そんな公園を、市や地域のみなさんと一緒につくっていきたいと考えています。
+      </p>
+      <ul>
+        <li><a href="/about">私たちについて</a></li>
+        <li><a href="/blog">これまでのイベント</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul>
+
+      <h3>公式の情報</h3>
+      <ul>
+        {
+          cityLinks.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener">{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .park-guide :global(table) {
+    width: 100%;
+    margin: 1.25rem 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .park-guide :global(th),
+  .park-guide :global(td) {
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .park-guide :global(th) {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .park-guide :global(td:first-child) {
+    white-space: nowrap;
+  }
+</style>
