@@ -153,7 +153,19 @@ const jsonLd = graph(
       <p
         class="mx-auto mt-5 max-w-2xl text-left text-lg font-medium leading-[1.8] text-soft sm:text-center"
       >
-        {post.excerpt}
+        {
+          /* 1文ごとに改行し、文の中は「、」の後でだけ折り返す（言葉の途中で行が割れないように・2026-12-12） */
+          post.excerpt
+            .split(/(?<=。)/)
+            .filter((sentence) => sentence.trim())
+            .map((sentence) => (
+              <span class="block">
+                {sentence.split(/(?<=、)/).map((phrase) => (
+                  <span class="inline-block">{phrase}</span>
+                ))}
+              </span>
+            ))
+        }
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
         {
