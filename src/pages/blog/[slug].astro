@@ -35,6 +35,13 @@ const post = normalizePost(entry);
 const category = getCategory(post.category);
 // GDN 自身の企画か、他団体の企画を紹介しているかで文面と構造化データを切り替える。
 const isOwnEvent = post.organizer === SITE.name;
+const hasPeriod = post.category === "event" && post.endDate && post.endDate !== post.date;
+// 同じ月のうちに終わる会期は「2026年12月25日〜27日」と短く書く。
+const periodEnd = hasPeriod
+  ? post.endDate.slice(0, 7) === post.date.slice(0, 7)
+    ? `${Number(post.endDate.slice(8, 10))}日`
+    : formatDate(post.endDate)
+  : "";
 const { Content, headings } = await render(entry);
 const toc = headings
   .filter((heading) => heading.depth === 2 || heading.depth === 3)
@@ -150,13 +157,22 @@ const jsonLd = graph(
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
         {
-          <span>主催: {post.organizer}</span>
+          /* 会期のあるイベントは「いつからいつまで」だけを出す。主催は本文の開催概要にあり、
+             スマホでは1行に収まらず区切りの点だけが残っていたため（2026-12-10） */
+          hasPeriod ? (
+            <span>
+              <time datetime={post.date}>{formatDate(post.date)}</time>〜<time datetime={post.endDate}>{periodEnd}</time>
+            </span>
+          ) : (
+            <>
+              <span>主催: {post.organizer}</span>
+              <span>&middot;</span>
+              <time datetime={post.date}>{formatDate(post.date)}</time>
+            </>
+          )
         }
-        <span>&middot;</span>
-        <time datetime={post.date}>{formatDate(post.date)}</time>
         {post.updated && <><span>&middot;</span><span class="italic">更新: {formatDate(post.updated)}</span></>}
-        <span>&middot;</span>
-        <span>約{post.readingTime}分で読めます</span>
+        {!hasPeriod && <><span>&middot;</span><span>約{post.readingTime}分で読めます</span></>}
       </div>
     </header>
 
@@ -301,12 +317,6 @@ const jsonLd = graph(
             )
           }
         </nav>
-
-        <div class="mt-12 rounded-md border border-dashed border-border p-8 text-center">
-          <Icon name="message" class="mx-auto h-5 w-5 text-muted-foreground" />
-          <div class="mt-2 font-serif text-lg">コメント</div>
-          <p class="mt-1 text-sm text-muted-foreground">Giscus や Disqus など、お好みのコメントサービスと連携できます。</p>
-        </div>
       </div>
 
       <aside class="hidden lg:block">

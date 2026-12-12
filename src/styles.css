@@ -384,6 +384,43 @@
     border-radius: 8px;
     margin: 1.5rem 0;
   }
+  & table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    border-top: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  & th,
+  & td {
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+    text-align: left;
+    vertical-align: top;
+  }
+  /* 1列目（項目名）は折り返さない。スマホで「日程」が縦書きのように割れるのを防ぐ */
+  & th:first-child,
+  & td:first-child {
+    padding-left: 0;
+    padding-right: 1rem;
+    white-space: nowrap;
+    color: var(--color-muted-foreground);
+  }
+  /* スマホ：見出しと文字をひと回り小さくし、単語の途中で折り返さない */
+  @media (max-width: 639px) {
+    font-size: 1rem;
+    & h2 {
+      font-size: 1.4rem;
+      line-height: 1.5;
+      margin-top: 3rem;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    & h3 {
+      font-size: 1.1rem;
+    }
+  }
 }
 
 @utility callout {

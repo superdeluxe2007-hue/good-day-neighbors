@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import { CONTACT } from "../config/theme.config.ts";
+---
+
+<a href={CONTACT.instagramUrl} target="_blank" rel="noopener" class="instagram-button">
+  <Icon name="instagram" class="instagram-button-icon" />Instagramで最新情報を見る
+</a>
+
+<style>
+  a.instagram-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-background);
+    background: var(--color-foreground);
+  }
+  .instagram-button :global(.instagram-button-icon) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+</style>

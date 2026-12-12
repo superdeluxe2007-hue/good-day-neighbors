@@ -1,0 +1,141 @@
+---
+import Icon from "./Icon.astro";
+
+// 出店者の一覧。スマホで見やすいよう、1店を1行（店名＋ひとこと＋出店日の丸）で並べる。
+// items の書き方:
+//   { name: "店名", url: "https://www.instagram.com/…", days: [25, 26, 27], note: "ひとこと" }
+//   2店の合同出店は shops: [{ name, url }, { name, url }] と書く
+//   出店日がまだ決まっていない時は days を書かない（「決まり次第」と出る）
+const { items = [], allDays = [], month } = Astro.props;
+---
+
+<ul class="vendor-list">
+  {
+    items.map((item) => {
+      const shops = item.shops ?? [{ name: item.name, url: item.url }];
+      return (
+        <li>
+          <div class="vendor-main">
+            <div class="vendor-name">
+              {shops.map((shop, index) => (
+                <>
+                  {index > 0 && <span class="vendor-and">と</span>}
+                  {shop.url ? (
+                    <a href={shop.url} target="_blank" rel="noopener" aria-label={`${shop.name}のInstagram`}>
+                      {shop.name}
+                      <Icon name="instagram" class="vendor-icon" />
+                    </a>
+                  ) : (
+                    <span>{shop.name}</span>
+                  )}
+                </>
+              ))}
+            </div>
+            {item.note && <div class="vendor-note">{item.note}</div>}
+          </div>
+          {item.days ? (
+            <div
+              class="vendor-days"
+              role="img"
+              aria-label={`出店日：${month}月${allDays.filter((day) => item.days.includes(day)).join("日・")}日`}
+            >
+              {allDays.map((day) => (
+                <span class={item.days.includes(day) ? "is-open" : "is-closed"}>{day}</span>
+              ))}
+            </div>
+          ) : (
+            <div class="vendor-days vendor-tbd">決まり次第</div>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .vendor-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  }
+  .vendor-list li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-foreground) 14%, transparent);
+  }
+  .vendor-main {
+    min-width: 0;
+  }
+  .vendor-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .vendor-name a {
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .vendor-name a:hover {
+    color: var(--color-primary);
+  }
+  /* 1店だけの行は、行のどこを押してもInstagramへ飛べるようにする（スマホの指で押しやすく） */
+  .vendor-name a:only-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .vendor-name :global(.vendor-icon) {
+    display: inline-block;
+    width: 0.95em;
+    height: 0.95em;
+    margin-left: 0.3em;
+    vertical-align: -0.1em;
+    color: var(--color-primary);
+  }
+  .vendor-and {
+    margin: 0 0.3em;
+    font-weight: 400;
+  }
+  .vendor-note {
+    margin-top: 0.15rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--color-muted-foreground);
+  }
+  .vendor-days {
+    display: flex;
+    flex: none;
+    gap: 0.25rem;
+  }
+  .vendor-days span {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .vendor-days .is-open {
+    color: var(--color-primary-foreground);
+    background: var(--color-primary);
+  }
+  .vendor-days .is-closed {
+    color: color-mix(in oklab, var(--color-foreground) 30%, transparent);
+    border: 1px dashed color-mix(in oklab, var(--color-foreground) 22%, transparent);
+  }
+  .vendor-tbd {
+    width: 5.75rem;
+    justify-content: center;
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground);
+  }
+</style>
