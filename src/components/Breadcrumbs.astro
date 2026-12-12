@@ -7,7 +7,7 @@ const { items = [] } = Astro.props;
 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
   {
     items.map((item, index) => (
-      <span class="flex items-center gap-1">
+      <span class:list={["items-center gap-1", item.to ? "flex" : "hidden sm:flex"]}>
         {index > 0 && <Icon name="chevron-right" class="h-3 w-3" />}
         {item.to ? (
           <a href={item.to} class="hover:text-foreground">{item.label}</a>

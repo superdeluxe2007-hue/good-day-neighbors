@@ -1,6 +1,9 @@
 ---
-title: "Christmas Market in FUKUYAMA を開催します（12月25日〜27日・福山中央公園）"
-excerpt: "12月25日（金）〜27日（日）16:00〜21:00、福山中央公園で Christmas Market in FUKUYAMA を開催します。雑貨やハンドメイドのお店、飲食、音楽、そして焚き火。入場無料・予約不要です。"
+title: "Christmas Market in FUKUYAMA"
+excerpt: "雑貨やハンドメイドのお店、あたたかい食べもの、音楽、そして焚き火。クリスマスの余韻を、公園で。"
+# 検索結果に出る題名と説明文。ページ上の題名を短くしても、検索での見え方は変えない
+seoTitle: "Christmas Market in FUKUYAMA を開催します（12月25日〜27日・福山中央公園） - Good Day Neighbors"
+seoDescription: "12月25日（金）〜27日（日）16:00〜21:00、福山中央公園で Christmas Market in FUKUYAMA を開催します。雑貨やハンドメイドのお店、飲食、音楽、そして焚き火。入場無料・予約不要です。"
 date: 2026-12-25
 endDate: 2026-12-27
 category: "event"
@@ -27,20 +30,52 @@ faq:
     a: "今回の出店者様の募集は締め切りました。"
 ---
 
-12月25日（金）からの3日間、福山中央公園に小さなマーケットが立ちます。
+import EventInfo from "../../../components/EventInfo.astro";
+import VendorList from "../../../components/VendorList.astro";
+import InstagramButton from "../../../components/InstagramButton.astro";
 
-**Christmas Market in FUKUYAMA**。16:00から21:00まで、入場は無料です。
+{/* 出店者の一覧。日付（days）は 25・26・27 から選ぶ。決まっていない時は days を書かない */}
 
-## 開催概要
+export const food = [
+  { name: "Enlee", url: "https://www.instagram.com/enlee_fukuyama/", days: [25, 26, 27], note: "中央公園のガーデンレストラン" },
+  { name: "がれわん", url: "https://www.instagram.com/38garewan85/", days: [25, 26, 27], note: "クレープ・ぜんざい" },
+  { name: "Mercy,Mercy 彷徨うカレー", url: "https://www.instagram.com/mercymercycurry/", days: [25, 26, 27], note: "カレー" },
+  { name: "Food Truck NOBUTAMA", url: "https://www.instagram.com/foodtruck.nobutama/", days: [25, 26, 27], note: "プティーン・フライドポテト・ホットタピオカ" },
+  { name: "福山工場長", url: "https://www.instagram.com/fukuyamafactory/", days: [25, 26], note: "カルツォーネ（包み焼きピザ）" },
+  { name: "踊るタコライス", url: "https://www.instagram.com/odoru.tacorice/", days: [25], note: "タコライス" },
+  { name: "ViaCoffee", url: "https://www.instagram.com/via_coffee_hiroshima/", days: [25], note: "ハンドドリップコーヒー・コーヒー豆" },
+  { shops: [{ name: "しましま農園", url: "https://www.instagram.com/shimashimanouen/" }, { name: "boared.", url: "https://www.instagram.com/boared.fukuyama/" }], days: [26], note: "野菜・猪肉のスパイス煮込み・クラフトジン" },
+  { name: "福山焼きそば 村かず", url: "https://www.instagram.com/murakazu182/", days: [26], note: "福山焼きそば" },
+  { name: "COLORSMART", url: "https://www.instagram.com/colorsmart.ltd/", days: [26], note: "カリーブルスト" },
+  { name: "ホットワイン" },
+];
 
-| 項目 | 内容 |
-|---|---|
-| 名称 | Christmas Market in FUKUYAMA |
-| 日程 | 2026年12月25日（金）〜27日（日） |
-| 時間 | 16:00〜21:00 |
-| 会場 | 福山中央公園（広島県福山市霞町1丁目10） |
-| 入場 | 無料・予約不要 |
-| 主催 | Good Day Neighbors PRESENTS |
+export const shop = [
+  { name: "着ぐるみ体験ゆうさんち", url: "https://www.instagram.com/yuusanchinotyrano/", days: [25, 26, 27], note: "ティラノサウルスの着ぐるみ体験" },
+  { name: "Prame", url: "https://www.instagram.com/prame_with_796/", days: [25, 26, 27], note: "アクセサリー・天然石さがし・キーホルダー作り" },
+  { name: "Lien&ICE", url: "https://www.instagram.com/kyoka_lien/", days: [25, 26, 27], note: "ひのきチップの宝探し・スライム作り" },
+  { name: "Organic Sola", url: "https://www.instagram.com/treat_salon/", days: [25, 26, 27], note: "射的・おもちゃすくい・おもちゃ釣り" },
+  { name: "ミューズ", url: "https://www.instagram.com/myu.uta/", days: [25, 26, 27], note: "すくいゲーム・光るおもちゃ" },
+  { name: "atelier mimosa", url: "https://www.instagram.com/s.atelier_mimosa/", days: [25, 26], note: "プリザーブドフラワーのツリーボール・寄せ植え" },
+  { name: "アカリ屋mogeji", url: "https://www.instagram.com/akariyamogeji/", days: [26, 27], note: "手作りキャンドル・キャンドル作り" },
+  { name: "YURIPEGO", url: "https://www.instagram.com/pegopanendo/", days: [26, 27], note: "消しゴムはんこ・フェイクフードのアクセサリー" },
+  { name: "watashinohaco", url: "https://www.instagram.com/watashinohaco/", days: [26, 27], note: "編み物のバッグや小物" },
+  { name: "Petit Charmant", url: "https://www.instagram.com/petit_charmant/", days: [27], note: "子ども古着" },
+  { name: "freiheit", url: "https://www.instagram.com/freiheit0326/", note: "ビーズアクセサリー・クリスマスのワークショップ" },
+  { name: "ハピ☆デコ", url: "https://www.instagram.com/hapi_deco/", note: "光るロゼット・ボールペン作り" },
+  { name: "sukobull canbadge shop", note: "缶バッジ" },
+  { name: "バルーンショップpokomoko", note: "バルーン" },
+];
+
+<EventInfo
+  items={[
+    { label: "日程", value: "12月25日（金）〜27日（日）" },
+    { label: "時間", value: "16:00〜21:00" },
+    { label: "会場", value: "福山中央公園", sub: "福山市霞町1丁目10" },
+    { label: "入場", value: "無料・予約不要" },
+    { label: "主催", value: "Good Day Neighbors" },
+  ]}
+/>
 
 ## もう少しだけ、クリスマスを。
 
@@ -54,44 +89,19 @@ faq:
 
 ![夜の福山中央公園。芝生に立つ白い大型テントと、木々に巻かれた電球の灯り。写真の上に「クリスマスの余韻を公園で」のコピーが重ねられている。](./concept.jpg)
 
-## 出店・音楽
+## 出店するお店
 
-雑貨やワークショップのお店、飲食、そして音楽。日によって出店するお店が変わります（25日は金曜、26日は土曜、27日は日曜）。最新の情報はInstagramでもお知らせします。
+お店の名前を押すと、Instagramで詳しく見られます。丸い数字は、出店する日（12月25日・26日・27日）です。
 
 ### FOOD & DRINK
 
-| お店 | 出店日 | 内容 |
-|---|---|---|
-| [Enlee](https://www.instagram.com/enlee_fukuyama/) | 3日間 | 中央公園のガーデンレストラン |
-| [がれわん](https://www.instagram.com/38garewan85/) | 3日間 | クレープ・ぜんざい |
-| [Mercy,Mercy 彷徨うカレー](https://www.instagram.com/mercymercycurry/) | 3日間 | カレー |
-| [Food Truck NOBUTAMA](https://www.instagram.com/foodtruck.nobutama/) | 3日間 | プティーン・フライドポテト・ホットタピオカ |
-| [福山工場長](https://www.instagram.com/fukuyamafactory/) | 25・26日 | カルツォーネ（包み焼きピザ） |
-| [踊るタコライス](https://www.instagram.com/odoru.tacorice/) | 25日 | タコライス |
-| [ViaCoffee](https://www.instagram.com/via_coffee_hiroshima/) | 25日 | ハンドドリップコーヒー・コーヒー豆 |
-| [しましま農園](https://www.instagram.com/shimashimanouen/)と[boared.](https://www.instagram.com/boared.fukuyama/) | 26日 | 野菜・猪肉のスパイス煮込み・クラフトジン |
-| [福山焼きそば 村かず](https://www.instagram.com/murakazu182/) | 26日 | 福山焼きそば |
-| [COLORSMART](https://www.instagram.com/colorsmart.ltd/) | 26日 | カリーブルスト |
-| ホットワイン | 決まり次第 | ホットワイン |
+<VendorList items={food} allDays={[25, 26, 27]} month={12} />
 
 ### SHOP & WORKSHOP
 
-| お店 | 出店日 | 内容 |
-|---|---|---|
-| [着ぐるみ体験ゆうさんち](https://www.instagram.com/yuusanchinotyrano/) | 3日間 | ティラノサウルスの着ぐるみ体験 |
-| [Prame](https://www.instagram.com/prame_with_796/) | 3日間 | アクセサリー・天然石さがし・キーホルダー作り |
-| [Lien&ICE](https://www.instagram.com/kyoka_lien/) | 3日間 | ひのきチップの宝探し・スライム作り |
-| [Organic Sola](https://www.instagram.com/treat_salon/) | 3日間 | 射的・おもちゃすくい・おもちゃ釣り |
-| [ミューズ](https://www.instagram.com/myu.uta/) | 3日間 | すくいゲーム・光るおもちゃ |
-| [atelier mimosa](https://www.instagram.com/s.atelier_mimosa/) | 25・26日 | プリザーブドフラワーのツリーボール・寄せ植え |
-| [アカリ屋mogeji](https://www.instagram.com/akariyamogeji/) | 26・27日 | 手作りキャンドル・キャンドル作り |
-| [YURIPEGO](https://www.instagram.com/pegopanendo/) | 26・27日 | 消しゴムはんこ・フェイクフードのアクセサリー |
-| [watashinohaco](https://www.instagram.com/watashinohaco/) | 26・27日 | 編み物のバッグや小物 |
-| [Petit Charmant](https://www.instagram.com/petit_charmant/) | 27日 | 子ども古着 |
-| [freiheit](https://www.instagram.com/freiheit0326/) | 決まり次第 | ビーズアクセサリー・クリスマスのワークショップ |
-| [ハピ☆デコ](https://www.instagram.com/hapi_deco/) | 決まり次第 | 光るロゼット・ボールペン作り |
-| sukobull canbadge shop | 決まり次第 | 缶バッジ |
-| バルーンショップpokomoko | 決まり次第 | バルーン |
+<VendorList items={shop} allDays={[25, 26, 27]} month={12} />
+
+## 音楽
 
 ### GOOD MUSIC SELECTOR
 
@@ -99,4 +109,6 @@ faq:
 
 ## 最新情報
 
-出店者や当日の内容は、決まり次第この記事とInstagramでお知らせします。
+出店者や当日の内容は、決まり次第Instagramでお知らせします。
+
+<InstagramButton />
