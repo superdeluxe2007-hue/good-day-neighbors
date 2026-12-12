@@ -151,7 +151,7 @@ const jsonLd = graph(
       {/* リード文はスマホだけ左揃え。中央揃えのまま6行になると左端がそろわず読みにくい（2026-10-29 実測）。
           行間は本文と同じ1.75倍にそろえる。PC は従来どおり中央揃え */}
       <p
-        class="mx-auto mt-5 max-w-2xl text-left text-lg leading-[1.75] text-muted-foreground sm:text-center"
+        class="mx-auto mt-5 max-w-2xl text-left text-lg font-medium leading-[1.8] text-soft sm:text-center"
       >
         {post.excerpt}
       </p>
@@ -251,7 +251,7 @@ const jsonLd = graph(
                 {post.faq.map((item) => (
                   <div class="border-b border-border/60 pb-5 last:border-0">
                     <dt class="font-semibold">{item.q}</dt>
-                    <dd class="mt-2 text-muted-foreground">{item.a}</dd>
+                    <dd class="mt-2 font-medium leading-[1.8] text-soft">{item.a}</dd>
                   </div>
                 ))}
               </dl>
