@@ -221,6 +221,11 @@
   font-optical-sizing: auto;
 }
 
+/* 記事で使う「少し控えめな文字」。灰色（muted）だとスマホで薄く読みにくいので、本文に近い濃さにする（2026-12-12） */
+@utility text-soft {
+  color: oklch(0.36 0.015 244);
+}
+
 @utility prose-article {
   width: 100%;
   max-width: 68ch;
@@ -408,8 +413,13 @@
     color: var(--color-muted-foreground);
   }
   /* スマホ：見出しと文字をひと回り小さくし、単語の途中で折り返さない */
+  /* 日本語の本文は細く見えるので、ひと段だけ太くする */
+  & p,
+  & li {
+    font-weight: 500;
+  }
   @media (max-width: 639px) {
-    font-size: 1rem;
+    line-height: 1.85;
     & h2 {
       font-size: 1.4rem;
       line-height: 1.5;
