@@ -264,9 +264,9 @@ const jsonLd = graph(
                 {post.faq.map((item) => (
                   <div class="border-b border-border/60 pb-5 last:border-0">
                     <dt class="font-semibold">{item.q}</dt>
-                    <dd class="mt-2 font-medium leading-[1.8] text-soft">
-                      {/* 「、」「。」の後でだけ折り返す（言葉の途中で行が割れないように） */}
-                      {item.a.split(/(?<=[、。])/).map((phrase) => (
+                    <dd class="mt-2 font-medium leading-[1.8] text-soft [word-break:auto-phrase]">
+                      {/* 1文ずつ行を改める。文の中は文節で折り返す（Chrome のみ。Safari では通常の折り返し） */}
+                      {item.a.split(/(?<=。)/).map((phrase) => (
                         <span class="inline-block">{phrase}</span>
                       ))}
                     </dd>
