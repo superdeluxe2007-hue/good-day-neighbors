@@ -24,6 +24,14 @@ const { flush = false } = Astro.props;
       </div>
       <div class="mt-6 space-y-1 text-sm text-muted-foreground">
         <div>拠点: 福山中央公園（広島県福山市霞町一丁目）</div>
+        {/* GDN は一般社団法人で、株式会社SPDX とは別法人。「運営」ではなく「関連サイト」と書く（2026-12-15 本人判断） */}
+        <div>
+          関連サイト: <a
+            href="https://spdx.co.jp/"
+            target="_blank"
+            rel="noopener"
+            class="text-foreground/80 underline underline-offset-4 hover:text-foreground">株式会社SPDX</a>
+        </div>
       </div>
     </div>
     <div>
